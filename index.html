@@ -237,8 +237,8 @@ const password=$("password").value;
 const identifier=$("email").value.trim().toLowerCase();
 $("authButton").disabled=true;
 try{
-if(!/^\d{6}$/.test(password))throw Error("La contraseña debe tener exactamente 6 dígitos numéricos");
 if(mode==="signup"){
+if(!/^\d{6}$/.test(password))throw Error("La contraseña debe tener exactamente 6 dígitos numéricos");
 const phone=$("phone").value.replace(/\D/g,"");
 if(!/^9\d{8}$/.test(phone))throw Error("Ingresa un celular peruano válido de 9 dígitos");
 const {data,error}=await client.auth.signUp({phone:"+51"+phone,password,options:{data:{phone}}});
@@ -248,8 +248,11 @@ else toast("No se pudo iniciar la sesión automáticamente. Revisa la configurac
 }else{
 if(!identifier)throw Error("Ingresa tu número de celular o correo");
 const isEmail=identifier.includes("@");
-const credentials=isEmail?{email:identifier,password}:{phone:"+51"+identifier.replace(/\D/g,""),password};
-if(!isEmail&&!/^\+?51?9\d{8}$/.test(identifier.replace(/\D/g,""))&&!/^9\d{8}$/.test(identifier.replace(/\D/g,"")))throw Error("Ingresa un celular peruano válido");
+const digits=identifier.replace(/\D/g,"");
+const national=digits.startsWith("51")&&digits.length===11?digits.slice(2):digits;
+if(!isEmail&&!/^9\d{8}$/.test(national))throw Error("Ingresa un celular peruano válido");
+if(!isEmail&&!/^\d{6}$/.test(password))throw Error("La contraseña debe tener exactamente 6 dígitos");
+const credentials=isEmail?{email:identifier,password}:{phone:"+51"+national,password};
 const {error}=await client.auth.signInWithPassword(credentials);
 if(error)throw error;
 await refresh();
