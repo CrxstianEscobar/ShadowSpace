@@ -78,6 +78,8 @@ begin
     raise exception 'Las cuentas administrativas están protegidas';
   end if;
 
+  update public.task_claims set reviewed_by = null where reviewed_by = p_user_id;
+
   delete from auth.users where id = p_user_id;
 
   if not found then
