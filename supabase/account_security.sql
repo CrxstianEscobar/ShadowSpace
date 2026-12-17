@@ -29,7 +29,7 @@ begin
     raise exception 'Completa nombre, usuario y celular en Editar perfil antes de retirar';
   end if;
 
-  select email_confirmed_at, new_email
+  select email_confirmed_at, email_change
   into v_email_confirmed_at, v_pending_email
   from auth.users
   where id = new.user_id;
