@@ -128,7 +128,7 @@ button:hover{filter:brightness(1.08)}
 .page-heading{margin:8px 0 22px}.page-heading h1{font-size:clamp(27px,4vw,36px);margin:7px 0}
 @media(max-width:760px){.app{padding-bottom:120px}.tabs.app-dock{height:94px;width:100%;border-radius:42% 42% 0 0 / 11px 11px 0 0;padding:9px 7px calc(7px + env(safe-area-inset-bottom));gap:1px}.dock-item{min-height:75px;gap:5px;padding:4px 0}.dock-item svg{width:clamp(27px,7.5vw,34px);height:clamp(27px,7.5vw,34px)}.dock-item span{font-size:clamp(10px,2.8vw,12px)}.dock-avatar{width:clamp(43px,12vw,51px);height:clamp(43px,12vw,51px);margin-top:-17px;font-size:18px!important}.dock-profile:after{width:10px;height:10px;left:calc(50% + 14px)}.wallet-actions>*{flex:1;min-width:130px}}
 @media(min-width:761px){.tabs.app-dock{bottom:0;height:104px}.dock-avatar{width:60px;height:60px}}
-</style>
+.phone-input{display:flex;align-items:center;gap:10px;background:#0e0c18;border:1px solid var(--line);border-radius:12px;padding:0 13px}.phone-input span{color:#c4b5fd;font-weight:850}.phone-input input{border:0!important;background:transparent!important;padding:13px 0!important;min-width:0}.phone-input:focus-within{border-color:var(--purple)}#editPhone[readonly]{opacity:.7;cursor:not-allowed}.btn.danger{background:#7f1d35;color:#fff;border:1px solid #fb718555}.profile-edit-grid+.field{margin-top:10px}</style>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 </head>
 <body><div class="app">
@@ -136,14 +136,12 @@ button:hover{filter:brightness(1.08)}
 <main>
 <section id="auth">
 <div class="card">
-<div class="eyebrow">TU ESPACIO DE RECOMPENSAS</div><h1 id="authTitle">Crear cuenta</h1><p class="muted" id="authInfo">Regístrate con tu correo. Te enviaremos un enlace para verificarlo.</p>
+<div class="eyebrow">TU ESPACIO DE RECOMPENSAS</div><h1 id="authTitle">Crear cuenta</h1><p class="muted" id="authInfo">Crea tu cuenta únicamente con tu número de celular y una clave numérica de 6 dígitos.</p>
 <div id="signupFields">
-<div class="field"><label>NOMBRE</label><input id="name" autocomplete="name" placeholder="Tu nombre"></div>
-<div class="field"><label>USUARIO</label><input id="handle" autocomplete="username" placeholder="crissxz"></div>
-<div class="field"><label>CELULAR</label><input id="phone" inputmode="tel" placeholder="9 dígitos"></div>
+<div class="field"><label>NÚMERO DE CELULAR</label><div class="phone-input"><span>+51</span><input id="phone" inputmode="numeric" maxlength="9" autocomplete="tel-national" placeholder="9 dígitos"></div></div>
 </div>
-<div class="field"><label>CORREO ELECTRÓNICO</label><input id="email" type="email" autocomplete="email" placeholder="tu@correo.com"></div>
-<div class="field"><label>CONTRASEÑA</label><input id="password" type="password" autocomplete="new-password" placeholder="Mínimo 8 caracteres"></div>
+<div class="field" id="loginIdentifierField"><label id="identifierLabel">NÚMERO DE CELULAR O CORREO</label><input id="email" type="text" autocomplete="username" placeholder="Tu celular o correo de administrador"></div>
+<div class="field"><label>CONTRASEÑA DE 6 DÍGITOS</label><input id="password" type="password" inputmode="numeric" pattern="[0-9]{6}" maxlength="64" autocomplete="current-password" placeholder="••••••"></div>
 <button id="authButton" class="btn full">Crear cuenta</button><button id="switchAuth" class="link">¿Ya tienes cuenta? Inicia sesión</button><button id="ownerAccess" class="link">Acceso privado del propietario</button>
 <p class="muted">La verificación se realiza mediante Supabase Auth. Nunca compartas tu contraseña ni códigos de acceso.</p>
 </div>
@@ -177,7 +175,7 @@ button:hover{filter:brightness(1.08)}
 <div class="content-panel wallet-history"><div class="section-heading"><div><span class="eyebrow">TU ACTIVIDAD</span><h2>Historial de movimientos</h2></div><span class="clip-pill">Últimos 30</span></div><div id="walletActivity" class="activity-list"><p class="muted">Cargando movimientos…</p></div></div>
 </section>
 <section id="paymentsView" class="view-section hidden"><h2>Activación del programa</h2><div class="notice">Si decides pagar una membresía, revisa antes su precio, beneficios, duración y política de devolución. El pago no es una inversión ni un saldo disponible y no garantiza ganancias.</div><div class="card"><img src="https://u.pone.rs/wouesqhb.png" alt="Código Yape" style="display:block;width:100%;max-height:260px;object-fit:contain;border-radius:12px;background:white"><p class="muted">Después de pagar, verifica que el dinero haya llegado al destinatario correcto. La revisión se realiza manualmente.</p><button id="whatsappBtn" class="btn full">Enviar comprobante por WhatsApp</button><div class="field"><label>MONTO ENVIADO (S/)</label><input id="paymentAmount" type="number" min="0.01" step="0.01" placeholder="Ej. 100"></div><div class="field"><label>REFERENCIA DE OPERACIÓN</label><input id="paymentReference" placeholder="Código de Yape"></div><button id="paymentSubmit" class="btn full">Registrar pago para revisión</button><div id="paymentHistory"></div><p class="muted">El comprobante no confirma automáticamente el pago. La administración verificará la operación.</p></div></section>
-<section id="withdrawalsView" class="view-section hidden"><h2>Solicitudes de retiro</h2><p class="muted">Solicita el retiro de saldo aprobado y disponible. El pago se realiza manualmente.</p><div class="card"><div class="field"><label>MONTO (S/)</label><input id="withdrawAmount" type="number" min="20" step="1"></div><div class="field"><label>DESTINO YAPE</label><input id="withdrawDestination" inputmode="tel"></div><button id="withdrawSubmit" class="btn full">Solicitar retiro</button></div><div id="withdrawList"></div></section>
+<section id="withdrawalsView" class="view-section hidden"><h2>Solicitudes de retiro</h2><p class="muted">Antes de retirar, completa tus datos y verifica tu correo en Editar perfil. El pago se realiza manualmente.</p><div class="card"><div class="field"><label>MONTO (S/)</label><input id="withdrawAmount" type="number" min="20" step="1"></div><div class="field"><label>DESTINO YAPE</label><input id="withdrawDestination" inputmode="tel"></div><button id="withdrawSubmit" class="btn full">Solicitar retiro</button></div><div id="withdrawList"></div></section>
 <section id="profileView" class="view-section hidden"><div class="eyebrow">TU ESPACIO</div><h2>Tu perfil</h2><div class="card" style="padding:0;overflow:hidden"><div class="profile-cover"><span class="cover-tag">TU ESPACIO · SHADOW SPACE</span></div><div class="profile-main"><div class="profile-avatar" id="profileAvatar">S</div><div class="row" style="margin-top:9px"><div><h2 id="profileName" style="margin:0">Usuario</h2><p id="profileHandle" class="muted">Sin usuario</p></div><span id="profileRole" class="status">Miembro</span></div><p class="muted profile-since">Miembro desde <span id="profileJoined">—</span></p>
 <div class="profile-buttons"><button class="btn secondary" data-view="home">Volver al inicio</button><button class="btn" id="jumpEditProfile">Editar perfil</button></div><button id="adminProfileButton" class="btn secondary full hidden" data-view="admin">Abrir panel de administración</button>
 <div class="profile-stats"><div><b id="profileEarned">S/ 0.00</b><small>Recompensas</small></div><div><b id="profileTaskCount">0</b><small>Actividades</small></div><div><b id="profileStatusShort">—</b><small>Estado</small></div></div></div></div><div class="profile-actions"><button class="profile-action" data-view="payments"><span>▣</span><b>Activación</b><small>Ver detalles</small></button><button class="profile-action" data-view="withdrawals"><span>◉</span><b>Retiros</b><small>Mis solicitudes</small></button><button class="profile-action" data-view="tasks"><span>▶</span><b>Ver clips</b><small>Campañas</small></button></div><div class="card"><div class="eyebrow">RESUMEN DE TU CUENTA</div>
@@ -186,17 +184,20 @@ button:hover{filter:brightness(1.08)}
 <div class="profile-menu"><span>Movimientos registrados</span><b id="profileMovementCount">0</b></div>
 </div><div class="card"><div class="eyebrow">INFORMACIÓN DE CUENTA</div><div class="profile-menu"><span>Correo electrónico</span><b id="profileEmail">—</b></div><div class="profile-menu"><span>Celular</span><b id="profilePhone">—</b></div><div class="profile-menu"><span>Verificación de correo</span><b id="profileVerified">—</b></div><div class="profile-menu"><span>Estado de cuenta</span><b id="profileAccountStatus">—</b></div><div class="profile-menu"><span>ID de cuenta</span><b id="profileId">—</b></div></div><div class="card" id="profileEditCard">
 <div class="row"><div><div class="eyebrow">PERSONALIZA TU ESPACIO</div><h2>Editar perfil</h2></div><span class="clip-pill">Tus datos</span></div>
-<p class="muted">Actualiza tu nombre, usuario y celular. Tu correo se mantiene como dato de acceso.</p>
+<p class="muted">Completa tus datos personales aquí. Tu número de celular es también tu acceso y no se modifica desde este formulario.</p>
 <div class="profile-edit-grid">
-<div class="field"><label for="editName">NOMBRE</label><input id="editName" maxlength="60" autocomplete="name" placeholder="Tu nombre"></div>
-<div class="field"><label for="editHandle">USUARIO</label><input id="editHandle" maxlength="24" autocomplete="username" placeholder="criss.xz"></div>
+<div class="field"><label for="editName">NOMBRE COMPLETO</label><input id="editName" maxlength="60" autocomplete="name" placeholder="Tu nombre completo"></div>
+<div class="field"><label for="editHandle">NOMBRE DE USUARIO</label><input id="editHandle" maxlength="24" autocomplete="username" placeholder="criss.xz"></div>
 </div>
-<div class="field"><label for="editPhone">CELULAR</label><input id="editPhone" inputmode="tel" maxlength="9" placeholder="9 dígitos"></div>
-<button id="saveProfile" class="btn full">Guardar cambios</button>
+<div class="field"><label for="editPhone">CELULAR DE ACCESO</label><input id="editPhone" inputmode="tel" maxlength="9" readonly aria-readonly="true"></div>
+<div class="field"><label for="editEmail">CORREO ELECTRÓNICO</label><input id="editEmail" type="email" autocomplete="email" placeholder="tu@correo.com"></div>
+<div id="emailVerificationStatus" class="notice">Para solicitar retiros debes registrar y verificar tu correo electrónico.</div>
+<button id="verifyEmail" class="btn secondary full">Enviar verificación de correo</button>
+<button id="saveProfile" class="btn full">Guardar datos del perfil</button>
 </div>
 <div class="card"><div class="row"><div><div class="eyebrow">HISTORIAL</div><h2>Mis movimientos</h2></div><span class="clip-pill">Cuenta personal</span></div><div id="profileActivity" class="activity-list"><p class="muted">Cargando historial…</p></div></div>
 <button id="logout" class="btn secondary full">Cerrar sesión</button></section>
-<section id="adminView" class="view-section hidden"><div class="eyebrow">ÁREA PRIVADA · PROPIETARIO</div><h2>Mi panel de administración</h2><p class="muted">Gestiona usuarios, campañas, pagos y retiros desde tu cuenta propietaria.</p><div class="notice">El acceso se valida mediante tu sesión y el rol admin de Supabase. Este botón no concede permisos por sí solo.</div><div class="grid"><div class="stat"><small>Usuarios registrados</small><b id="adminUserCount">—</b></div><div class="stat"><small>Solicitudes pendientes</small><b id="adminPendingCount">—</b></div></div><div class="card"><h3>Publicar tarea</h3><input id="newTaskTitle" placeholder="Título"><input id="newTaskDesc" placeholder="Descripción"><input id="newTaskUrl" placeholder="URL https://..."><input id="newTaskReward" type="number" min="0" step="0.01" placeholder="Recompensa S/"><button id="createTask" class="btn full">Publicar tarea</button></div><h3>Tareas pendientes</h3><div id="adminClaims"></div><h3>Pagos pendientes</h3><div id="adminPayments"></div><h3>Retiros pendientes</h3><div id="adminWithdrawals"></div><h3>Usuarios recientes</h3><div id="adminUsers"></div></section>
+<section id="adminView" class="view-section hidden"><div class="eyebrow">ÁREA PRIVADA · PROPIETARIO</div><h2>Mi panel de administración</h2><p class="muted">Gestiona usuarios, campañas, pagos y retiros desde tu cuenta propietaria.</p><div class="notice">El acceso se valida mediante tu sesión y el rol admin de Supabase. Este botón no concede permisos por sí solo.</div><div class="grid"><div class="stat"><small>Usuarios registrados</small><b id="adminUserCount">—</b></div><div class="stat"><small>Solicitudes pendientes</small><b id="adminPendingCount">—</b></div></div><div class="card"><h3>Publicar tarea</h3><input id="newTaskTitle" placeholder="Título"><input id="newTaskDesc" placeholder="Descripción"><input id="newTaskUrl" placeholder="URL https://..."><input id="newTaskReward" type="number" min="0" step="0.01" placeholder="Recompensa S/"><button id="createTask" class="btn full">Publicar tarea</button></div><h3>Tareas pendientes</h3><div id="adminClaims"></div><h3>Pagos pendientes</h3><div id="adminPayments"></div><h3>Retiros pendientes</h3><div id="adminWithdrawals"></div><h3>Usuarios y seguridad de cuentas</h3><p class="muted">Puedes eliminar cuentas secundarias. Las cuentas administrativas están protegidas.</p><div id="adminUsers"></div></section>
 </section>
 <section id="socialView" class="view-section hidden">
 <div class="page-heading"><div class="eyebrow">SHADOW COMMUNITY</div><h1>Social</h1><p class="muted">Comparte Shadow Space e invita a tus amigos a conocer la plataforma.</p></div>
@@ -213,14 +214,50 @@ const SUPABASE_URL="https://vzdjrcyyrtbegczbriio.supabase.co";
 const SUPABASE_ANON_KEY="sb_publishable_qVxchdbpEb5thoW618d0Yw_EnKn84Oj";
 const WHATSAPP_NUMBER="15414033148"; // Configurar el número de WhatsApp del administrador en formato internacional, sin +.
 const client=window.supabase.createClient(SUPABASE_URL,SUPABASE_ANON_KEY);
-let mode="signup",currentUser=null;
+let mode="signup",currentUser=null,currentProfile=null;
 const $=id=>document.getElementById(id);
 function toast(message){$("toast").textContent=message;$("toast").classList.add("show");setTimeout(()=>$("toast").classList.remove("show"),2800)}
-function authMode(next){mode=next;const signup=mode==="signup";$("signupFields").classList.toggle("hidden",!signup);$("authTitle").textContent=signup?"Crear cuenta":"Iniciar sesión";$("authInfo").textContent=signup?"Regístrate con tu correo. Te enviaremos un enlace para verificarlo.":"Ingresa con tu correo y contraseña."; $("authButton").textContent=signup?"Crear cuenta":"Iniciar sesión";$("switchAuth").textContent=signup?"¿Ya tienes cuenta? Inicia sesión":"¿No tienes cuenta? Crear cuenta"}
+function authMode(next){
+mode=next;
+const signup=mode==="signup";
+$("signupFields").classList.toggle("hidden",!signup);
+$("loginIdentifierField").classList.toggle("hidden",signup);
+$("authTitle").textContent=signup?"Crear cuenta":"Iniciar sesión";
+$("authInfo").textContent=signup?"Solo necesitas tu número de celular y una contraseña numérica de 6 dígitos. Completa tus datos y verifica tu correo desde Editar perfil antes de retirar.":"Ingresa con tu celular y clave. El acceso por correo se conserva para cuentas administrativas anteriores.";
+$("authButton").textContent=signup?"Crear cuenta":"Iniciar sesión";
+$("switchAuth").textContent=signup?"¿Ya tienes cuenta? Inicia sesión":"¿No tienes cuenta? Crear cuenta";
+$("password").autocomplete=signup?"new-password":"current-password";
+$("password").placeholder=signup?"6 dígitos numéricos":"Tu clave de 6 dígitos";
+$("identifierLabel").textContent="NÚMERO DE CELULAR O CORREO";
+}
 $("switchAuth").onclick=()=>authMode(mode==="signup"?"login":"signup");
-$("ownerAccess").onclick=()=>{authMode("login");$("authInfo").textContent="Acceso privado: inicia sesión con la cuenta propietaria autorizada en Supabase.";$("email").focus()};
-$("authButton").onclick=async()=>{const email=$("email").value.trim().toLowerCase(),password=$("password").value;if(!email||password.length<8)return toast("Ingresa un correo y una contraseña de al menos 8 caracteres");$("authButton").disabled=true;try{if(mode==="signup"){const name=$("name").value.trim(),handle=$("handle").value.trim().replace(/^@/,""),phone=$("phone").value.replace(/\D/g,"");if(!name||!handle||!/^9\d{8}$/.test(phone))throw Error("Completa nombre, usuario y celular peruano válido");const {error}=await client.auth.signUp({email,password,options:{emailRedirectTo:location.origin+location.pathname,data:{full_name:name,username:handle,phone}}});if(error)throw error;toast("Revisa tu correo para confirmar la cuenta")}else{const {error}=await client.auth.signInWithPassword({email,password});if(error)throw error;await refresh()} }catch(e){toast(e.message||"No se pudo completar la operación")}finally{$("authButton").disabled=false}};
-async function refresh(){const {data:{user}}=await client.auth.getUser();currentUser=user;if(!user){$("auth").classList.remove("hidden");$("dashboard").classList.add("hidden");return} $("auth").classList.add("hidden");$("dashboard").classList.remove("hidden");$("userName").textContent=user.user_metadata?.full_name||user.email.split("@")[0];$("profileEmail").textContent=user.email;$("emailStatus").textContent=user.email_confirmed_at?"Verificado":"Pendiente";await loadProfile();await loadTasks();await loadWithdrawals();await loadPaymentHistory();await loadWalletActivity();showView("home")}
+$("ownerAccess").onclick=()=>{authMode("login");$("authInfo").textContent="Acceso privado: puedes iniciar con el correo de tu cuenta propietaria anterior o con su número si ya está configurado.";$("email").focus()};
+$("authButton").onclick=async()=>{
+const password=$("password").value;
+const identifier=$("email").value.trim().toLowerCase();
+$("authButton").disabled=true;
+try{
+if(!/^\d{6}$/.test(password))throw Error("La contraseña debe tener exactamente 6 dígitos numéricos");
+if(mode==="signup"){
+const phone=$("phone").value.replace(/\D/g,"");
+if(!/^9\d{8}$/.test(phone))throw Error("Ingresa un celular peruano válido de 9 dígitos");
+const {data,error}=await client.auth.signUp({phone:"+51"+phone,password,options:{data:{phone}}});
+if(error)throw error;
+if(data.session){toast("Cuenta creada. Ya puedes ingresar.");await refresh()}
+else toast("No se pudo iniciar la sesión automáticamente. Revisa la configuración de confirmación de teléfono en Supabase.");
+}else{
+if(!identifier)throw Error("Ingresa tu número de celular o correo");
+const isEmail=identifier.includes("@");
+const credentials=isEmail?{email:identifier,password}:{phone:"+51"+identifier.replace(/\D/g,""),password};
+if(!isEmail&&!/^\+?51?9\d{8}$/.test(identifier.replace(/\D/g,""))&&!/^9\d{8}$/.test(identifier.replace(/\D/g,"")))throw Error("Ingresa un celular peruano válido");
+const {error}=await client.auth.signInWithPassword(credentials);
+if(error)throw error;
+await refresh();
+}
+}catch(e){toast(e.message||"No se pudo completar la operación")}
+finally{$("authButton").disabled=false}
+};
+async function refresh(){const {data:{user}}=await client.auth.getUser();currentUser=user;if(!user){$("auth").classList.remove("hidden");$("dashboard").classList.add("hidden");return} $("auth").classList.add("hidden");$("dashboard").classList.remove("hidden");$("userName").textContent=user.user_metadata?.full_name||user.phone||user.email?.split("@")[0]||"Usuario";$("profileEmail").textContent=user.email||"Pendiente de registrar";$("emailStatus").textContent=user.email_confirmed_at?"Verificado":"Pendiente";await loadProfile();await loadTasks();await loadWithdrawals();await loadPaymentHistory();await loadWalletActivity();showView("home")}
 
 async function loadWalletActivity(){
 const {data:tx,error}=await client.from("wallet_transactions").select("amount,kind,description,created_at").eq("user_id",currentUser.id).order("created_at",{ascending:false}).limit(30);
@@ -233,23 +270,37 @@ $("homeTaskCount").textContent=count??0;$("profileTaskCountDetail").textContent=
 $("profileEarnedDetail").textContent=$("profileEarned").textContent;
 }
 
-async function loadProfile(){const {data,error}=await client.from("profiles").select("id,full_name,username,phone,account_status,role,created_at").eq("id",currentUser.id).maybeSingle();if(error){console.error(error);toast("Error al cargar perfil: "+error.message);return}if(data){$("userName").textContent=data.full_name||$("userName").textContent;$("accountStatus").textContent=data.account_status||"Pendiente";$("profileName").textContent=data.full_name||"Usuario";$("profileHandle").textContent=data.username?"@"+data.username:"Sin usuario";$("profileEmail").textContent=currentUser.email||"—";$("profilePhone").textContent=data.phone||"No registrado";$("editName").value=data.full_name||"";$("editHandle").value=data.username||"";$("editPhone").value=data.phone||"";$("profileAccountStatus").textContent=data.account_status||"Pendiente";$("profileVerified").textContent=currentUser.email_confirmed_at?"Verificado":"Pendiente";$("profileJoined").textContent=data.created_at?new Date(data.created_at).toLocaleDateString("es-PE",{month:"long",year:"numeric"}):"—";$("profileAvatar").textContent=(data.full_name||"S").trim().charAt(0).toUpperCase();$("dockAvatar").textContent=(data.full_name||"S").trim().charAt(0).toUpperCase();$("profileStatusShort").textContent=data.account_status==="active"?"Activo":data.account_status==="suspended"?"Pausado":"Pendiente";$("profileId").textContent=data.id;$("profileRole").textContent=data.role==="admin"?"ADMINISTRADOR":"MIEMBRO";$("adminProfileButton").classList.toggle("hidden",data.role!=="admin");if(data.role==="admin")await loadAdmin()}const {data:tx}=await client.from("wallet_transactions").select("amount").eq("user_id",currentUser.id);const total=(tx||[]).reduce((sum,item)=>sum+Number(item.amount),0);$("balance").textContent=total.toFixed(2);$("headerBalance").textContent="S/ "+total.toFixed(2);$("profileEarned").textContent="S/ "+total.toFixed(2);const {count:taskCount}=await client.from("task_claims").select("id",{count:"exact",head:true}).eq("user_id",currentUser.id);$("profileTaskCount").textContent=taskCount??0}
+async function loadProfile(){const {data,error}=await client.from("profiles").select("id,full_name,username,phone,account_status,role,created_at").eq("id",currentUser.id).maybeSingle();if(error){console.error(error);toast("Error al cargar perfil: "+error.message);return}if(data){currentProfile=data;$("userName").textContent=data.full_name||$("userName").textContent;$("accountStatus").textContent=data.account_status||"Pendiente";$("profileName").textContent=data.full_name||"Usuario";$("profileHandle").textContent=data.username?"@"+data.username:"Sin usuario";$("profileEmail").textContent=currentUser.email||"—";$("profilePhone").textContent=data.phone||"No registrado";$("editName").value=data.full_name||"";$("editHandle").value=data.username||"";$("editPhone").value=data.phone||currentUser.phone?.replace(/^\+51/,"")||"";$("editEmail").value=currentUser.email||"";$("emailVerificationStatus").textContent=currentUser.email_confirmed_at?"Correo verificado. Ya puedes solicitar retiros.":"Registra tu correo y verifica el enlace que recibirás para habilitar los retiros.";$("verifyEmail").textContent=currentUser.email_confirmed_at?"Correo verificado":"Enviar verificación de correo";$("verifyEmail").disabled=!!currentUser.email_confirmed_at;$("profileAccountStatus").textContent=data.account_status||"Pendiente";$("profileVerified").textContent=currentUser.email_confirmed_at?"Verificado":"Pendiente";$("profileJoined").textContent=data.created_at?new Date(data.created_at).toLocaleDateString("es-PE",{month:"long",year:"numeric"}):"—";$("profileAvatar").textContent=(data.full_name||"S").trim().charAt(0).toUpperCase();$("dockAvatar").textContent=(data.full_name||"S").trim().charAt(0).toUpperCase();$("profileStatusShort").textContent=data.account_status==="active"?"Activo":data.account_status==="suspended"?"Pausado":"Pendiente";$("profileId").textContent=data.id;$("profileRole").textContent=data.role==="admin"?"ADMINISTRADOR":"MIEMBRO";$("adminProfileButton").classList.toggle("hidden",data.role!=="admin");if(data.role==="admin")await loadAdmin()}const {data:tx}=await client.from("wallet_transactions").select("amount").eq("user_id",currentUser.id);const total=(tx||[]).reduce((sum,item)=>sum+Number(item.amount),0);$("balance").textContent=total.toFixed(2);$("headerBalance").textContent="S/ "+total.toFixed(2);$("profileEarned").textContent="S/ "+total.toFixed(2);const {count:taskCount}=await client.from("task_claims").select("id",{count:"exact",head:true}).eq("user_id",currentUser.id);$("profileTaskCount").textContent=taskCount??0}
 $("jumpEditProfile").onclick=()=>{$("profileEditCard").scrollIntoView({behavior:"smooth",block:"start"});$("editName").focus()};
 $("saveProfile").onclick=async()=>{
 const full_name=$("editName").value.trim();
 const username=$("editHandle").value.trim().replace(/^@/,"").toLowerCase();
-const phone=$("editPhone").value.replace(/\\D/g,"");
-if(!full_name||!username||!/^[a-z0-9._]{3,24}$/.test(username)||!/^9\\d{8}$/.test(phone))return toast("Revisa nombre, usuario (3-24 caracteres) y celular peruano");
+if(full_name.length<3||!username||!/^[a-z0-9._]{3,24}$/.test(username))return toast("Ingresa tu nombre completo y un usuario válido de 3 a 24 caracteres");
 $("saveProfile").disabled=true;
 try{
-const {error}=await client.from("profiles").update({full_name,username,phone}).eq("id",currentUser.id);
+const {error}=await client.from("profiles").update({full_name,username}).eq("id",currentUser.id);
 if(error)throw error;
-await client.auth.updateUser({data:{full_name,username,phone}});
-toast("Perfil actualizado correctamente");
+const {error:metaError}=await client.auth.updateUser({data:{full_name,username}});
+if(metaError)throw metaError;
+toast("Datos del perfil guardados");
 await refresh();
 }catch(e){toast(e.code==="23505"?"Ese nombre de usuario ya está ocupado":e.message||"No se pudo actualizar el perfil")}
 finally{$("saveProfile").disabled=false}
 };
+$("verifyEmail").onclick=async()=>{
+const email=$("editEmail").value.trim().toLowerCase();
+if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email))return toast("Ingresa un correo electrónico válido");
+if(currentUser.email===email&&currentUser.email_confirmed_at)return toast("Tu correo ya está verificado");
+$("verifyEmail").disabled=true;
+try{
+const {error}=await client.auth.updateUser({email});
+if(error)throw error;
+$("emailVerificationStatus").textContent="Te enviamos un enlace de confirmación. Abre tu correo y confirma la dirección antes de solicitar un retiro.";
+toast("Enlace de verificación enviado");
+}catch(e){toast(e.message||"No se pudo enviar la verificación")}
+finally{$("verifyEmail").disabled=!!currentUser.email_confirmed_at}
+};
+
 function youtubeId(value){try{const u=new URL(value);if(u.hostname.includes("youtu.be"))return u.pathname.slice(1);if(u.hostname.includes("youtube.com"))return u.searchParams.get("v")||u.pathname.split("/").filter(Boolean).pop()}catch{}return null}
 function clipMedia(url){const safe=safeUrl(url);if(safe==="#")return '<div class="clip-placeholder">Enlace de campaña no válido</div>';const id=youtubeId(safe);if(id&&/^[a-zA-Z0-9_-]{6,}$/.test(id))return '<iframe src="https://www.youtube-nocookie.com/embed/'+encodeURIComponent(id)+'" title="Video de campaña" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>';if(/\\.mp4(?:$|\\?)/i.test(safe))return '<video src="'+safe+'" controls playsinline preload="metadata"></video>';return '<div class="clip-placeholder"><div style="font-size:42px">▶</div><p>Abre el contenido de la campaña para verlo.</p><a class="btn secondary" href="'+safe+'" target="_blank" rel="noopener">Ver video</a></div>'}
 async function loadTasks(){
@@ -275,14 +326,15 @@ const {count:ac}=await client.from("task_claims").select("id",{count:"exact",hea
 $("adminWithdrawals").innerHTML=(w||[]).map(x=>'<article class="task">S/ '+x.amount+' · '+x.user_id+'<button class="btn paidReview" data-id="'+x.id+'">Marcar pagado</button></article>').join("")||"Sin retiros pendientes";
 document.querySelectorAll(".paidReview").forEach(b=>b.onclick=async()=>{const {error}=await client.from("withdrawal_requests").update({status:"paid"}).eq("id",b.dataset.id);toast(error?error.message:"Retiro actualizado");loadAdmin()});
 const {data:u,error:ue}=await client.from("profiles").select("id,full_name,username,phone,account_status,role,created_at").order("created_at",{ascending:false}).limit(50);
-$("adminUsers").innerHTML=ue?"Error al cargar usuarios: "+escapeHtml(ue.message):(u||[]).map(x=>'<article class="task"><b>'+escapeHtml(x.full_name||x.username||"Usuario")+'</b><p class="muted">@'+escapeHtml(x.username||"sin usuario")+' · '+escapeHtml(x.phone||"sin celular")+'</p><p class="muted">Estado: '+escapeHtml(x.account_status)+' · Rol: '+escapeHtml(x.role)+'<br>Registro: '+(x.created_at?new Date(x.created_at).toLocaleDateString("es-PE"):"—")+'<br>ID: '+x.id+'</p><button class="btn secondary userStatus" data-id="'+x.id+'" data-status="'+(x.account_status==="active"?"suspended":"active")+'">'+(x.account_status==="active"?"Suspender":"Activar")+'</button></article>').join("")||"Sin usuarios";
+$("adminUsers").innerHTML=ue?"Error al cargar usuarios: "+escapeHtml(ue.message):(u||[]).map(x=>'<article class="task"><b>'+escapeHtml(x.full_name||x.username||"Usuario")+'</b><p class="muted">@'+escapeHtml(x.username||"sin usuario")+' · '+escapeHtml(x.phone||"sin celular")+'</p><p class="muted">Estado: '+escapeHtml(x.account_status)+' · Rol: '+escapeHtml(x.role)+'<br>Registro: '+(x.created_at?new Date(x.created_at).toLocaleDateString("es-PE"):"—")+'<br>ID: '+x.id+'</p><div class="row"><button class="btn secondary userStatus" data-id="'+x.id+'" data-status="'+(x.account_status==="active"?"suspended":"active")+'">'+(x.account_status==="active"?"Suspender":"Activar")+'</button>'+(x.role==="admin"?'':'<button class="btn danger deleteUser" data-id="'+x.id+'">Eliminar cuenta</button>')+'</div></article>').join("")||"Sin usuarios";
 document.querySelectorAll(".userStatus").forEach(b=>b.onclick=async()=>{const {error}=await client.from("profiles").update({account_status:b.dataset.status}).eq("id",b.dataset.id);if(error){toast("No se pudo cambiar el estado: "+error.message);return}toast("Estado actualizado");await loadAdmin()});
+document.querySelectorAll(".deleteUser").forEach(b=>b.onclick=async()=>{const target=b.dataset.id;if(!confirm("¿Eliminar definitivamente esta cuenta secundaria y sus datos asociados? Esta acción no se puede deshacer."))return;b.disabled=true;try{const {error}=await client.rpc("admin_delete_user",{p_user_id:target});if(error)throw error;toast("Cuenta eliminada correctamente");await loadAdmin()}catch(e){toast("No se pudo eliminar: "+(e.message||"Error de permisos"));b.disabled=false}});
 }
 async function claimReview(id,approve){const {error}=await client.rpc("review_task_claim",{p_claim_id:id,p_approve:approve});toast(error?error.message:"Revisión guardada");loadAdmin();loadProfile()}
 $("createTask").onclick=async()=>{const title=$("newTaskTitle").value.trim(),description=$("newTaskDesc").value.trim(),video_url=$("newTaskUrl").value.trim(),reward=Number($("newTaskReward").value);if(!title||!video_url.startsWith("https://")||reward<0)return toast("Completa los datos correctamente");const {error}=await client.from("tasks").insert({title,description,video_url,reward,active:true});if(error)return toast(error.message);toast("Tarea publicada");loadAdmin();loadTasks()};
 async function loadPaymentHistory(){const {data}=await client.from("payment_requests").select("amount,status,reference,created_at").eq("user_id",currentUser.id).order("created_at",{ascending:false});$("paymentHistory").innerHTML=(data||[]).map(x=>'<article class="task">S/ '+Number(x.amount).toFixed(2)+' · '+escapeHtml(x.status)+'<p class="muted">'+escapeHtml(x.reference||"Sin referencia")+'</p></article>').join("")}
 $("paymentSubmit").onclick=async()=>{const amount=Number($("paymentAmount").value),reference=$("paymentReference").value.trim();if(!Number.isFinite(amount)||amount<=0)return toast("Indica el monto enviado");const {error}=await client.from("payment_requests").insert({user_id:currentUser.id,amount,reference,status:"pending"});if(error)return toast(error.message);toast("Pago enviado para revisión");$("paymentAmount").value="";$("paymentReference").value="";loadPaymentHistory()};
-$("withdrawSubmit").onclick=async()=>{const amount=Number($("withdrawAmount").value),destination=$("withdrawDestination").value.trim();if(!Number.isFinite(amount)||amount<20||!destination)return toast("Mínimo S/ 20 e indica el destino Yape");const {error}=await client.from("withdrawal_requests").insert({user_id:currentUser.id,amount,destination,status:"pending"});if(error)return toast(error.message);toast("Solicitud enviada");$("withdrawAmount").value="";$("withdrawDestination").value="";loadWithdrawals()};
+$("withdrawSubmit").onclick=async()=>{const ready=currentProfile&&currentProfile.full_name?.trim().length>=3&&/^[a-z0-9._]{3,24}$/.test(currentProfile.username||"")&&/^9\d{8}$/.test(currentProfile.phone||"")&&currentUser.email&&currentUser.email_confirmed_at;if(!ready){showView("profile");$("profileEditCard").scrollIntoView({behavior:"smooth",block:"start"});toast("Completa tu nombre, usuario y verifica tu correo en Editar perfil antes de retirar");return}const amount=Number($("withdrawAmount").value),destination=$("withdrawDestination").value.trim();if(!Number.isFinite(amount)||amount<20||!destination)return toast("Mínimo S/ 20 e indica el destino Yape");const {error}=await client.from("withdrawal_requests").insert({user_id:currentUser.id,amount,destination,status:"pending"});if(error)return toast(error.message);toast("Solicitud enviada");$("withdrawAmount").value="";$("withdrawDestination").value="";loadWithdrawals()};
 async function loadWithdrawals(){const {data,error}=await client.from("withdrawal_requests").select("amount,status,created_at").eq("user_id",currentUser.id).order("created_at",{ascending:false});$("withdrawList").innerHTML=error?"No se pudieron cargar las solicitudes.":(data||[]).map(w=>'<article class="task">S/ '+Number(w.amount).toFixed(2)+' · '+escapeHtml(w.status)+'<p class="muted">'+new Date(w.created_at).toLocaleString("es-PE")+'</p></article>').join("")||'<p class="muted">Todavía no tienes solicitudes.</p>'}
 function escapeHtml(s){return String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
 function safeUrl(s){try{const u=new URL(s);return ["https:","http:"].includes(u.protocol)?u.href:"#"}catch{return "#"}}
