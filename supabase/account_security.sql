@@ -12,6 +12,7 @@ as $$
 declare
   v_profile public.profiles%rowtype;
   v_email_confirmed_at timestamptz;
+  v_pending_email text;
 begin
   if auth.uid() is null or new.user_id <> auth.uid() then
     raise exception 'No autorizado';
@@ -28,12 +29,13 @@ begin
     raise exception 'Completa nombre, usuario y celular en Editar perfil antes de retirar';
   end if;
 
-  select email_confirmed_at into v_email_confirmed_at
+  select email_confirmed_at, new_email
+  into v_email_confirmed_at, v_pending_email
   from auth.users
   where id = new.user_id;
 
-  if v_email_confirmed_at is null then
-    raise exception 'Verifica tu correo electrónico en Editar perfil antes de retirar';
+  if v_email_confirmed_at is null or coalesce(v_pending_email, '') <> '' then
+    raise exception 'Verifica el correo actual en Editar perfil antes de retirar';
   end if;
 
   return new;
